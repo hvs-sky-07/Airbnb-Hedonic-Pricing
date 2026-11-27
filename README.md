@@ -2,7 +2,7 @@
 
 What drives Airbnb nightly prices in Geneva, Zurich and Rotterdam? A hedonic regression model in R, built to give property managers evidence-based pricing advice.
 
-![Average price by number of amenities](images/amenities_vs_price.png)
+![Average price by number of amenities](amenities_vs_price.png)
 
 ## Results at a glance
 
@@ -20,7 +20,17 @@ A property management company wants to know which property, host and location fe
 
 ## Data
 
-[Inside Airbnb](https://insideairbnb.com/) listings (March 2026) for Geneva (2,719), Zurich (3,417) and Rotterdam (1,351). The data is not included in this repository; see [`data/README.md`](data/README.md).
+The analysis uses Airbnb listings for Geneva, Zurich and Rotterdam from [Inside Airbnb](https://insideairbnb.com/get-the-data/) (March 2026 extract), combined into one file for the module.
+
+The combined file is not included in this repository. To reproduce the analysis:
+
+1. Download the `listings.csv.gz` files for Geneva, Zurich and Rotterdam from Inside Airbnb.
+2. Combine them into one CSV with a `city` column, saved as `data/All_three_listings- v04.csv`.
+3. Run `airbnb_hedonic_pricing.R` from the repository root.
+
+Inside Airbnb data is licensed under CC BY 4.0.
+
+Note: `host_years` is calculated from today's date, so re-running the script later will shift that variable slightly.
 
 ## Approach
 
@@ -33,7 +43,7 @@ A property management company wants to know which property, host and location fe
 
 ## Key findings
 
-![Actual vs predicted prices](images/actual_vs_predicted.png)
+![Actual vs predicted prices](actual_vs_predicted.png)
 
 - **Room type** has the largest effect: entire homes price 183% above shared rooms, and private rooms 65% above.
 - **Each extra guest** of capacity adds about 9.5% to the nightly price, consistently across all three cities.
@@ -48,21 +58,20 @@ R · tidyverse · car · lmtest · Metrics · jsonlite · corrplot · ggplot2 ·
 ## Repository structure
 
 ```
-├── R/airbnb_hedonic_pricing.R   # cleaning, EDA, hypothesis tests, 3 models, diagnostics
-├── data/README.md               # how to obtain the data
-├── report/                      # full written report (PDF)
-└── images/                      # figures used in this README
+├── airbnb_hedonic_pricing.R
+├── Airbnb_Hedonic_Pricing_Report.pdf  # full written report
+└── *.png  # figures used in this README
 ```
 
 ## How to run
 
-1. Place the combined listings file in `data/` (see [`data/README.md`](data/README.md)).
+1. Place the combined listings file in a `data/` folder (see the Data section).
 2. Install the packages listed at the top of the script.
-3. Run `R/airbnb_hedonic_pricing.R` from the repository root.
+3. Run `airbnb_hedonic_pricing.R` from the repository root.
 
 ## Report
 
-The full report, including the literature review, hypothesis results and model diagnostics, is in [`report/`](report/Airbnb_Hedonic_Pricing_Report.pdf).
+The full report, including the literature review, hypothesis results and model diagnostics, is in [Airbnb_Hedonic_Pricing_Report.pdf](Airbnb_Hedonic_Pricing_Report.pdf).
 
 ---
 
